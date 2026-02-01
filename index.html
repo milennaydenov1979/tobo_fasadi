@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ТОБО Фасади ЕООД | Остъкляване за заведения – София</title>
+  <meta name="description" content="Безпрофилно остъкляване за заведения в София и област. Повече маси. Повече оборот. Целогодишно. Безплатен оглед и проект." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <meta property="og:title" content="ТОБО Фасади ЕООД | Остъкляване за заведения – София" />
+  <meta property="og:description" content="Повече маси. Повече оборот. Целогодишно. Безплатен оглед и проект." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root{
+      --bg:#070b14;
+      --card:#0b1220;
+      --card2:#0f1930;
+      --text:#e8eefc;
+      --muted:#a9b4d0;
+      --line:#1b2a4d;
+      --accent:#5dd6ff;
+      --accent2:#7c5cff;
+      --good:#37d67a;
+      --warn:#ffd166;
+      --shadow: 0 16px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 20% 5%, rgba(93,214,255,.16), transparent 60%),
+        radial-gradient(900px 600px at 80% 20%, rgba(124,92,255,.16), transparent 55%),
+        linear-gradient(180deg, #050816, #060a12 35%, #070b14);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(10px);
+      background: rgba(7,11,20,.55);
+      border-bottom:1px solid rgba(27,42,77,.5);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height:68px;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; min-width:240px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(93,214,255,.9), rgba(93,214,255,.0) 55%),
+        radial-gradient(circle at 70% 60%, rgba(124,92,255,.85), rgba(124,92,255,.0) 60%),
+        linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 10px 30px rgba(93,214,255,.12);
+    }
+    .brand h1{font-size:14px; margin:0; letter-spacing:.2px}
+    .brand p{font-size:12px; margin:0; color:var(--muted)}
+    .menu{
+      display:flex; gap:16px; align-items:center;
+    }
+    .menu a{
+      font-size:13px; color:var(--muted);
+      padding:10px 10px; border-radius:12px;
+      transition:.2s;
+    }
+    .menu a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+    .actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-size:13px;
+      cursor:pointer;
+      transition:.2s;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(93,214,255,.22), rgba(124,92,255,.18));
+      border-color: rgba(93,214,255,.35);
+      box-shadow: 0 18px 60px rgba(93,214,255,.10);
+    }
+    .btn.call{border-color: rgba(55,214,122,.35); background: rgba(55,214,122,.10)}
+    .btn.wa{border-color: rgba(37,211,102,.35); background: rgba(37,211,102,.10)}
+    .hamb{display:none}
+
+    .hero{padding:54px 0 28px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:12px;
+    }
+    .dot{
+      width:8px; height:8px; border-radius:99px;
+      background: var(--good);
+      box-shadow: 0 0 0 6px rgba(55,214,122,.12);
+    }
+    .hTitle{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 3.8vw, 46px);
+      line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    .hSub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: clamp(14px, 1.5vw, 17px);
+      max-width: 58ch;
+    }
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px; margin: 14px 0 22px}
+    .pill{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding:8px 10px;
+      border-radius:999px;
+    }
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .videoBox{
+      aspect-ratio: 16/9;
+      background: rgba(0,0,0,.35);
+      border-bottom:1px solid rgba(255,255,255,.10);
+      position:relative;
+    }
+    .videoBox iframe, .videoBox video{
+      width:100%; height:100%;
+      border:0; display:block;
+    }
+    .vBadge{
+      position:absolute; left:12px; top:12px;
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(7,11,20,.65);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--text);
+      display:flex; gap:8px; align-items:center;
+    }
+    .heroCardBody{padding:16px}
+    .miniGrid{
+      display:grid; grid-template-columns: 1fr 1fr; gap:10px;
+    }
+    .mini{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .mini b{display:block; font-size:13px; margin-bottom:4px}
+    .mini span{color:var(--muted); font-size:12px}
+
+    section{padding:30px 0}
+    .secTitle{
+      font-size:22px; margin:0 0 10px;
+      letter-spacing:-.3px;
+    }
+    .secSub{margin:0 0 18px; color:var(--muted); max-width:70ch}
+    .grid3{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .card{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      padding:16px;
+    }
+    .card h3{margin:0 0 8px; font-size:15px}
+    .card p{margin:0; color:var(--muted); font-size:13px}
+
+    .packGrid{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .pack{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius2);
+      padding:18px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    }
+    .pack.featured{
+      border-color: rgba(93,214,255,.35);
+      background: linear-gradient(180deg, rgba(93,214,255,.12), rgba(124,92,255,.08));
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; padding:7px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      margin-bottom:10px;
+    }
+    .pack h3{margin:0 0 8px; font-size:18px}
+    .price{font-size:22px; margin:0 0 12px; letter-spacing:-.3px}
+    .price small{font-size:12px; color:var(--muted)}
+    .ul{margin:0; padding:0 0 0 16px; color:var(--muted); font-size:13px}
+    .ul li{margin:8px 0}
+    .pack .btn{width:100%; margin-top:14px}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .ph{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+      position:relative;
+      min-height: 160px;
+    }
+    .ph img{width:100%; height:100%; object-fit:cover; display:block}
+    .ph::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, transparent 55%, rgba(7,11,20,.72));
+      pointer-events:none;
+    }
+    .ph span{
+      position:absolute; left:12px; bottom:10px;
+      font-size:12px; color:rgba(255,255,255,.92);
+      z-index:2;
+      padding:6px 10px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(7,11,20,.55);
+      backdrop-filter: blur(8px);
+    }
+    .g1{grid-column: span 7}
+    .g2{grid-column: span 5}
+    .g3{grid-column: span 4}
+    .g4{grid-column: span 4}
+    .g5{grid-column: span 4}
+
+    .contactGrid{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    form{display:grid; gap:10px}
+    .field{
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    .field::placeholder{color: rgba(169,180,208,.75)}
+    textarea.field{min-height:110px; resize:vertical}
+    .note{color:var(--muted); font-size:12px; margin:0}
+    .footer{
+      padding:22px 0 28px;
+      border-top:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:12px;
+    }
+    .footerRow{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .links{display:flex; gap:10px; flex-wrap:wrap}
+    .links a{color:var(--muted); padding:6px 8px; border-radius:10px}
+    .links a:hover{background: rgba(255,255,255,.06); color:var(--text)}
+
+    .fab{
+      position:fixed; right:14px; bottom:14px; z-index:40;
+      display:none;
+      gap:10px; flex-direction:column;
+    }
+    .fab a{
+      border-radius: 16px;
+      padding:12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns:1fr; }
+      .menu{display:none}
+      .hamb{display:inline-flex}
+      .actions .btn.primary{display:none}
+      .grid3{grid-template-columns:1fr}
+      .packGrid{grid-template-columns:1fr}
+      .contactGrid{grid-template-columns:1fr}
+      .g1,.g2,.g3,.g4,.g5{grid-column: span 12}
+      .fab{display:flex}
+    }
+    .drawer{
+      display:none;
+      position:fixed; inset:0; z-index:60;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(6px);
+    }
+    .drawer .panel{
+      position:absolute; right:0; top:0; height:100%;
+      width:min(380px, 92vw);
+      background: rgba(11,18,32,.92);
+      border-left:1px solid rgba(255,255,255,.10);
+      padding:16px;
+    }
+    .drawer a{
+      display:block; padding:12px 12px; border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      margin-bottom:10px;
+      color:var(--text);
+    }
+    .drawer a:hover{background: rgba(255,255,255,.07)}
+    .drawer .close{
+      width:100%;
+      margin-bottom:10px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE FAB CTA -->
+  <div class="fab" aria-label="Бързи контакти">
+    <a class="btn call" href="tel:+359888775141">📞 Обади се</a>
+    <a class="btn wa" href="https://wa.me/359888775141?text=Здравейте,%20интересувам%20се%20от%20безпрофилно%20остъкляване%20за%20заведение%20в%20София.%20Моля%20за%20безплатен%20оглед." target="_blank" rel="noopener">💬 WhatsApp</a>
+  </div>
+
+  <!-- NAV -->
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>ТОБО Фасади ЕООД</h1>
+            <p>Остъкляване за заведения • София и област</p>
+          </div>
+        </div>
+
+        <nav class="menu" aria-label="Навигация">
+          <a href="#benefits">Ползи</a>
+          <a href="#packages">Пакети</a>
+          <a href="#gallery">Галерия</a>
+          <a href="#process">Процес</a>
+          <a href="#contact">Контакт</a>
+        </nav>
+
+        <div class="actions">
+          <a class="btn call" href="tel:+359888775141">📞 Безплатен оглед</a>
+          <a class="btn wa" href="https://wa.me/359888775141?text=Здравейте,%20интересувам%20се%20от%20безпрофилно%20остъкляване%20за%20заведение%20в%20София.%20Моля%20за%20безплатен%20оглед." target="_blank" rel="noopener">💬 WhatsApp</a>
+          <button class="btn hamb" id="openDrawer" aria-label="Отвори меню">☰ Меню</button>
+          <a class="btn primary" href="#contact">Запази оглед</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="panel">
+      <button class="close" id="closeDrawer">✕ Затвори</button>
+      <a href="#benefits" class="dlink">Ползи</a>
+      <a href="#packages" class="dlink">Пакети</a>
+      <a href="#gallery" class="dlink">Галерия</a>
+      <a href="#process" class="dlink">Процес</a>
+      <a href="#contact" class="dlink">Контакт</a>
+      <a href="tel:+359888775141" class="dlink">📞 Безплатен оглед</a>
+      <a href="https://wa.me/359888775141?text=Здравейте,%20интересувам%20се%20от%20безпрофилно%20остъкляване%20за%20заведение%20в%20София.%20Моля%20за%20безплатен%20оглед." target="_blank" rel="noopener" class="dlink">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div>
+          <div class="kicker"><span class="dot"></span> Монтаж без спиране на бизнеса • Безплатен оглед и проект</div>
+
+          <h2 class="hTitle">Остъкляване за заведения в София<br/>Повече маси. Повече оборот. Целогодишно.</h2>
+
+          <p class="hSub">
+            ТОБО Фасади ЕООД изпълнява безпрофилно остъкляване за ресторанти, кафенета и HoReCa обекти.
+            Работим с екип и поемаме обем — бързо, чисто и професионално.
+          </p>
+
+          <div class="pillRow">
+            <span class="pill">✅ Реални обекти</span>
+            <span class="pill">✅ Бързи срокове</span>
+            <span class="pill">✅ Проект + монтаж</span>
+            <span class="pill">✅ Пакети (Бизнес / PRO / MAX)</span>
+          </div>
+
+          <div class="actions" style="flex-wrap:wrap">
+            <a class="btn call" href="tel:+359888775141">📞 Безплатен оглед</a>
+            <a class="btn wa" href="https://wa.me/359888775141?text=Здравейте,%20интересувам%20се%20от%20безпрофилно%20остъкляване%20за%20заведение%20в%20София.%20Моля%20за%20безплатен%20оглед." target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a class="btn primary" href="#packages">Виж пакетите</a>
+          </div>
+
+          <p class="note" style="margin-top:10px">
+            * Отговаря: Живко Цветков. Реакция до 30 минути в работно време.
+          </p>
+        </div>
+
+        <aside class="heroCard" aria-label="Видео презентация">
+          <div class="videoBox">
+            <div class="vBadge">▶️ <span>Примерно видео (смени с твоето)</span></div>
+
+            <!-- OPTION A: YouTube embed (примерно) -->
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Scxs7L0vhZ4?autoplay=0&mute=1&controls=1&rel=0"
+              title="Видео демонстрация"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+
+            <!-- OPTION B: MP4 video (ако качиш твое видео в repo /assets/video.mp4)
+            <video src="assets/video.mp4" autoplay muted loop playsinline></video>
+            -->
+          </div>
+
+          <div class="heroCardBody">
+            <div class="miniGrid">
+              <div class="mini">
+                <b>Фокус: заведения</b>
+                <span>Повече използваеми места и оборот</span>
+              </div>
+              <div class="mini">
+                <b>Безплатен оглед</b>
+                <span>Точна оферта след измерване</span>
+              </div>
+              <div class="mini">
+                <b>Бърз монтаж</b>
+                <span>Минимално прекъсване на работа</span>
+              </div>
+              <div class="mini">
+                <b>Пакети</b>
+                <span>Бизнес • PRO • MAX</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section id="benefits">
+    <div class="wrap">
+      <h3 class="secTitle">Какво печелите</h3>
+      <p class="secSub">Тук не говорим за „квадрати“. Говорим за резултат: повече използваеми места и спокойна работа независимо от времето.</p>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Повече места</h3>
+          <p>Използваема тераса и в лошо време → повече маси и оборот.</p>
+        </div>
+        <div class="card">
+          <h3>Комфорт за клиенти</h3>
+          <p>По-малко течение и шум, по-добро усещане в зоната.</p>
+        </div>
+        <div class="card">
+          <h3>Запазена визия</h3>
+          <p>Без профили, чиста линия и модерна фасада.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <h3 class="secTitle">Пакети за заведения</h3>
+      <p class="secSub">Избери пакет. Финалната цена се потвърждава след безплатен оглед и точни размери.</p>
+
+      <div class="packGrid">
+        <div class="pack">
+          <div class="tag">🔹 БИЗНЕС</div>
+          <h3>Стандартно решение</h3>
+          <p class="price">от 1900 € <small>/ обект</small></p>
+          <ul class="ul">
+            <li>Стандартна безпрофилна система</li>
+            <li>Професионален монтаж</li>
+            <li>Оглед + проект</li>
+            <li>Подходящ за малки тераси</li>
+          </ul>
+          <a class="btn call" href="tel:+359888775141">📞 Запази оглед</a>
+        </div>
+
+        <div class="pack featured">
+          <div class="tag">⭐ БИЗНЕС PRO (най-избиран)</div>
+          <h3>По-тихо • по-плавно • по-устойчиво</h3>
+          <p class="price">2200 – 2400 € <small>/ обект</small></p>
+          <ul class="ul">
+            <li>По-дебело стъкло (според обекта)</li>
+            <li>Подобрени уплътнения</li>
+            <li>По-тихо движение</li>
+            <li>Приоритетен монтаж</li>
+          </ul>
+          <a class="btn primary" href="#contact">📝 Вземи оферта</a>
+        </div>
+
+        <div class="pack">
+          <div class="tag">🏁 БИЗНЕС MAX</div>
+          <h3>Максимум комфорт и срок</h3>
+          <p class="price">2600 – 3000 € <small>/ обект</small></p>
+          <ul class="ul">
+            <li>Всичко от PRO</li>
+            <li>Сервиз 12 месеца</li>
+            <li>Най-бърз срок (по график)</li>
+            <li>Подходящ за натоварени обекти</li>
+          </ul>
+          <a class="btn wa" href="https://wa.me/359888775141?text=Здравейте,%20искам%20пакет%20БИЗНЕС%20MAX%20за%20остъкляване%20на%20заведение%20в%20София.%20Моля%20за%20безплатен%20оглед." target="_blank" rel="noopener">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top:12px">
+        * Цените са ориентировъчни. Точната оферта се дава след оглед и размери.
+      </p>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <h3 class="secTitle">Галерия (примерни снимки)</h3>
+      <p class="secSub">Това са примерни изображения, докато качиш твоите реални обекти. Когато си готов, просто сменяш `src` линковете или добавяш снимки в repo (`/assets/img/...`).</p>
+
+      <div class="gallery">
+        <div class="ph g1">
+          <img src="https://images.unsplash.com/photo-1529692236671-f1dc4b0f9a8f?auto=format&fit=crop&w=1600&q=70" alt="Пример - тераса заведение" loading="lazy">
+          <span>Пример • Тераса</span>
+        </div>
+        <div class="ph g2">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=70" alt="Пример - ресторант зона" loading="lazy">
+          <span>Пример • Ресторант</span>
+        </div>
+        <div class="ph g3">
+          <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=1200&q=70" alt="Пример - интериор" loading="lazy">
+          <span>Пример • Интериор</span>
+        </div>
+        <div class="ph g4">
+          <img src="https://images.unsplash.com/photo-1525268323446-0505b6fe7778?auto=format&fit=crop&w=1200&q=70" alt="Пример - кафе" loading="lazy">
+          <span>Пример • Кафе</span>
+        </div>
+        <div class="ph g5">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=70" alt="Пример - тераса вечер" loading="lazy">
+          <span>Пример • Вечер</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h3 class="secTitle">Процес (прост и бърз)</h3>
+      <p class="secSub">Цел: да стигнем до точна оферта и монтаж без да губим време по телефони.</p>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>1) Контакт</h3>
+          <p>Обаждане или форма → уточняваме адрес и тип обект.</p>
+        </div>
+        <div class="card">
+          <h3>2) Безплатен оглед</h3>
+          <p>Мерки + преценка на най-добрия пакет за вашия бизнес.</p>
+        </div>
+        <div class="card">
+          <h3>3) Монтаж</h3>
+          <p>Работим чисто и организирано, с минимално прекъсване.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin-bottom:6px">Бърз въпрос</h3>
+        <p style="margin:0;color:var(--muted);font-size:13px">
+          Колко маси са на терасата и работите ли там през зимата? Това ни дава посока за най-подходящия пакет още преди огледа.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h3 class="secTitle">Запази безплатен оглед</h3>
+      <p class="secSub">Остави данни и Живко Цветков ще се свърже с теб. Телефонът е основният канал. WhatsApp е вторичен.</p>
+
+      <div class="contactGrid">
+        <div class="card">
+          <h3>Контакти</h3>
+          <p style="margin:0 0 12px; color:var(--muted); font-size:13px">
+            Работим: София град и София област<br>
+            Отговаря: Живко Цветков<br>
+            Телефон: <b>0888 775 141</b>
+          </p>
+
+          <div class="actions" style="flex-wrap:wrap">
+            <a class="btn call" href="tel:+359888775141">📞 Обади се</a>
+            <a class="btn wa" href="https://wa.me/359888775141?text=Здравейте,%20искам%20безплатен%20оглед%20за%20остъкляване%20на%20заведение%20в%20София.%20Адрес:%20____%20Удобно%20време:%20____" target="_blank" rel="noopener">💬 WhatsApp</a>
+          </div>
+
+          <p class="note" style="margin-top:12px">
+            * Авто-отговорът се настройва в WhatsApp Business (Greeting message).
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Форма (пример)</h3>
+
+          <!-- Смени action="#" с Formspree endpoint, за да работи реално -->
+          <form id="leadForm" action="#" method="POST">
+            <input class="field" name="name" placeholder="Име" required />
+            <input class="field" name="phone" placeholder="Телефон" required />
+            <input class="field" name="address" placeholder="Адрес на обекта" required />
+            <select class="field" name="type" required>
+              <option value="" disabled selected>Тип заведение</option>
+              <option>Ресторант</option>
+              <option>Кафе</option>
+              <option>Бар</option>
+              <option>Хотел</option>
+              <option>Друго</option>
+            </select>
+            <textarea class="field" name="message" placeholder="Кратко: колко маси са на терасата + работите ли зимата? (по желание)"></textarea>
+
+            <button class="btn primary" type="submit">Изпрати запитване</button>
+            <p class="note" id="formNote">След изпращане ще се свържем с вас до 30 минути в работно време.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footerRow">
+        <div>© <span id="y"></span> ТОБО Фасади ЕООД • София и област</div>
+        <div class="links">
+          <a href="#benefits">Ползи</a>
+          <a href="#packages">Пакети</a>
+          <a href="#gallery">Галерия</a>
+          <a href="#contact">Контакт</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    const drawer = document.getElementById("drawer");
+    const openDrawer = document.getElementById("openDrawer");
+    const closeDrawer = document.getElementById("closeDrawer");
+    const closeAll = () => { drawer.style.display = "none"; drawer.setAttribute("aria-hidden","true"); };
+    const openAll = () => { drawer.style.display = "block"; drawer.setAttribute("aria-hidden","false"); };
+
+    if(openDrawer) openDrawer.addEventListener("click", openAll);
+    if(closeDrawer) closeDrawer.addEventListener("click", closeAll);
+    drawer.addEventListener("click", (e)=>{ if(e.target === drawer) closeAll(); });
+    document.querySelectorAll(".dlink").forEach(a => a.addEventListener("click", closeAll));
+
+    const form = document.getElementById("leadForm");
+    const note = document.getElementById("formNote");
+    form.addEventListener("submit", (e) => {
+      if (form.getAttribute("action") === "#") {
+        e.preventDefault();
+        note.textContent = "✅ Демонстрация: формата е готова. Смени action с Formspree endpoint (или друг).";
+      }
+    });
+  </script>
+
+</body>
+</html>
